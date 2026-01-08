@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הדרך ליום המיוחד שלנו ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #fcf8f4;
+            color: #3a3a3a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid #f0e9e1;
+        }
+        h1 {
+            color: #b8860b;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        #countdown {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin: 25px 0;
+            color: #5d4037;
+            direction: ltr;
+        }
+        .separator {
+            width: 60%;
+            border: none;
+            border-top: 1px solid #f0e9e1;
+            margin: 30px auto;
+        }
+        #daily-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        #daily-message {
+            font-size: 1.4em;
+            font-style: italic;
+            color: #6a6a6a;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>מתחילים לספור את הרגעים...</h1>
+    <div id="countdown">מחשב זמן נותר...</div>
+    <hr class="separator">
+    <div id="daily-content">
+        <img id="daily-image" src="" alt="תמונה יומית" style="display:none;">
+        <div id="daily-message">טוען את המסר המיוחד להיום...</div>
+    </div>
+</div>
+
+<script>
+    // הגדרת תאריך החתונה - 15 בפברואר 2026
+    const weddingDate = new Date("2026-02-15T19:00:00").getTime();
+
+    // הגדרת 12 הימים שלפני החתונה
+    // טיפ: החלף את הקישורים ב-'image' בקישורים לתמונות האמיתיות שלך
+    const dailyContent = {
+        "2026-02-04": { message: "12 ימים נותרו! המסע המשותף שלנו עומד להתחיל רשמית.", image: "https://via.placeholder.com/500x300?text=12+Days" },
+        "2026-02-05": { message: "עוד 11 ימים. כל יום שעובר מגלה לי כמה את מיוחדת.", image: "https://via.placeholder.com/500x300?text=11+Days" },
+        "2026-02-06": { message: "10 ימים! מתחילים לספור בידיים מלאות. מתרגש כל כך.", image: "https://via.placeholder.com/500x300?text=10+Days" },
+        "2026-02-07": { message: "עוד 9 ימים. אני כבר מדמיין את הרגע שבו נצא לדרך חדשה.", image: "https://via.placeholder.com/500x300?text=9+Days" },
+        "2026-02-08": { message: "8 ימים נותרו. תודה שאת לצידי בתקופה המלחיצה והיפה הזו.", image: "https://via.placeholder.com/500x300?text=8+Days" },
+        "2026-02-09": { message: "רק שבוע אחד נותר! 7 ימים של ציפייה ואהבה.", image: "https://via.placeholder.com/500x300?text=7+Days" },
+        "2026-02-10": { message: "6 ימים. הזמן עובר מהר כשאוהבים. מחכה כבר לראות אותך.", image: "https://via.placeholder.com/500x300?text=6+Days" },
+        "2026-02-11": { message: "עוד 5 ימים. הספירה נהיית צמודה יותר מרגע לרגע.", image: "https://via.placeholder.com/500x300?text=5+Days" },
+        "2026-02-12": { message: "4 ימים אחרונים. את כל מה שחלמתי עליו.", image: "https://via.placeholder.com/500x300?text=4+Days" },
+        "2026-02-13": { message: "3 ימים בלבד! הכל כבר כמעט מוכן, וגם הלב שלי.", image: "https://via.placeholder.com/500x300?text=3+Days" },
+        "2026-02-14": { message: "מחר זה קורה! יום אחד אחרון כרווקים, כל החיים לפנינו.", image: "https://via.placeholder.com/500x300?text=1+Day+Left" },
+        "2026-02-15": { message: "היום הגדול הגיע! אני אוהב אותך ומחכה לך מתחת לחופה.", image: "https://via.placeholder.com/500x300?text=The+Big+Day" }
+    };
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = weddingDate - now;
+
+        if (diff < 0) {
+            document.getElementById("countdown").innerHTML = "מזל טוב! אנחנו נשואים!";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        
+        document.getElementById("countdown").innerHTML = days + " ימים, " + hours + " שעות ו-" + mins + " דקות";
+    }
+
+    function updateContent() {
+        const today = new Date().toISOString().split('T')[0];
+        const content = dailyContent[today];
+        if (content) {
+            document.getElementById("daily-message").innerText = content.message;
+            const img = document.getElementById("daily-image");
+            img.src = content.image;
+            img.style.display = "block";
+        }
+    }
+
+    setInterval(updateCountdown, 60000);
+    updateCountdown();
+    updateContent();
+</script>
+
+</body>
+</html>
