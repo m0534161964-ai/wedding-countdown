@@ -3,129 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>הדרך ליום המיוחד שלנו ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>הספירה לאחור שלנו ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;400;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --gold: #c5a059;
+            --dark-text: #4a4a4a;
+            --bg-color: #f9f6f2;
+        }
         body {
-            font-family: 'Heebo', sans-serif;
-            background-color: #fcf8f4;
-            color: #3a3a3a;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
             margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--dark-text);
+        }
+        .main-card {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
             text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
+            border: 1px solid rgba(197, 160, 89, 0.2);
         }
-        .container {
-            background: #ffffff;
-            padding: 40px 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
-            max-width: 600px;
-            width: 100%;
-            border: 1px solid #f0e9e1;
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
         }
-        h1 {
-            color: #b8860b;
-            font-size: 2.5em;
-            margin-bottom: 15px;
-            font-weight: 700;
+        .wedding-date {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 30px;
         }
         #countdown {
-            font-size: 2.2em;
-            font-weight: bold;
-            margin: 25px 0;
-            color: #5d4037;
-            direction: ltr;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 40px;
         }
-        .separator {
-            width: 60%;
-            border: none;
-            border-top: 1px solid #f0e9e1;
-            margin: 30px auto;
+        .count-item {
+            background: #fffaf0;
+            padding: 15px 5px;
+            border-radius: 15px;
+            border: 1px solid #f0e6d2;
         }
-        #daily-content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
+        .count-num {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .count-label { font-size: 0.7rem; color: #888; }
+
+        .daily-section {
+            border-top: 1px inset #eee;
+            padding-top: 30px;
+        }
+        .image-container {
+            width: 100%;
+            height: 250px;
+            background: #eee;
+            border-radius: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: none; /* יופיע רק כשתהיה תמונה */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
+        #daily-image { width: 100%; height: 100%; object-fit: cover; }
+        
         #daily-message {
-            font-size: 1.4em;
-            font-style: italic;
-            color: #6a6a6a;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
             line-height: 1.6;
+            font-style: italic;
+            color: #555;
+            padding: 0 10px;
         }
+        .footer { margin-top: 30px; font-size: 0.8rem; color: #bbb; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>מתחילים לספור את הרגעים...</h1>
-    <div id="countdown">מחשב זמן נותר...</div>
-    <hr class="separator">
-    <div id="daily-content">
-        <img id="daily-image" src="" alt="תמונה יומית" style="display:none;">
-        <div id="daily-message">טוען את המסר המיוחד להיום...</div>
+<div class="main-card">
+    <div class="logo">A & M</div> <div class="wedding-date">15.02.2026</div>
+
+    <div id="countdown">
+        <div class="count-item"><span class="count-num" id="days">0</span><span class="count-label">ימים</span></div>
+        <div class="count-item"><span class="count-num" id="hours">0</span><span class="count-label">שעות</span></div>
+        <div class="count-item"><span class="count-num" id="mins">0</span><span class="count-label">דקות</span></div>
     </div>
+
+    <div class="daily-section">
+        <div class="image-container" id="img-box">
+            <img id="daily-image" src="" alt="הפתעה יומית">
+        </div>
+        <div id="daily-message">טוען את המסר להיום...</div>
+    </div>
+
+    <div class="footer">באהבה גדולה, לנצח.</div>
 </div>
 
 <script>
-    // הגדרת תאריך החתונה - 15 בפברואר 2026
-    const weddingDate = new Date("2026-02-15T19:00:00").getTime();
+    const weddingDate = new Date("2026-02-15T19:30:00").getTime();
 
-    // הגדרת 12 הימים שלפני החתונה
-    // טיפ: החלף את הקישורים ב-'image' בקישורים לתמונות האמיתיות שלך
     const dailyContent = {
-        "2026-02-04": { message: "12 ימים נותרו! המסע המשותף שלנו עומד להתחיל רשמית.", image: "https://via.placeholder.com/500x300?text=12+Days" },
-        "2026-02-05": { message: "עוד 11 ימים. כל יום שעובר מגלה לי כמה את מיוחדת.", image: "https://via.placeholder.com/500x300?text=11+Days" },
-        "2026-02-06": { message: "10 ימים! מתחילים לספור בידיים מלאות. מתרגש כל כך.", image: "https://via.placeholder.com/500x300?text=10+Days" },
-        "2026-02-07": { message: "עוד 9 ימים. אני כבר מדמיין את הרגע שבו נצא לדרך חדשה.", image: "https://via.placeholder.com/500x300?text=9+Days" },
-        "2026-02-08": { message: "8 ימים נותרו. תודה שאת לצידי בתקופה המלחיצה והיפה הזו.", image: "https://via.placeholder.com/500x300?text=8+Days" },
-        "2026-02-09": { message: "רק שבוע אחד נותר! 7 ימים של ציפייה ואהבה.", image: "https://via.placeholder.com/500x300?text=7+Days" },
-        "2026-02-10": { message: "6 ימים. הזמן עובר מהר כשאוהבים. מחכה כבר לראות אותך.", image: "https://via.placeholder.com/500x300?text=6+Days" },
-        "2026-02-11": { message: "עוד 5 ימים. הספירה נהיית צמודה יותר מרגע לרגע.", image: "https://via.placeholder.com/500x300?text=5+Days" },
-        "2026-02-12": { message: "4 ימים אחרונים. את כל מה שחלמתי עליו.", image: "https://via.placeholder.com/500x300?text=4+Days" },
-        "2026-02-13": { message: "3 ימים בלבד! הכל כבר כמעט מוכן, וגם הלב שלי.", image: "https://via.placeholder.com/500x300?text=3+Days" },
-        "2026-02-14": { message: "מחר זה קורה! יום אחד אחרון כרווקים, כל החיים לפנינו.", image: "https://via.placeholder.com/500x300?text=1+Day+Left" },
-        "2026-02-15": { message: "היום הגדול הגיע! אני אוהב אותך ומחכה לך מתחת לחופה.", image: "https://via.placeholder.com/500x300?text=The+Big+Day" }
+        "2026-02-04": { message: "12 ימים נותרו. אני מתרגש מהמחשבה שזה כמעט כאן.", img: "URL_של_תמונה_1" },
+        "2026-02-05": { message: "11 ימים. הבית שלנו כבר כמעט מוכן, וגם הלב שלי.", img: "URL_של_תמונה_2" },
+        "2026-02-06": { message: "10 ימים! מספר עגול ומרגש. אוהב אותך.", img: "URL_של_תמונה_3" },
+        "2026-02-07": { message: "9 ימים. זוכרת איך הכל התחיל? תראי איפה אנחנו היום.", img: "URL_של_תמונה_4" },
+        "2026-02-08": { message: "8 ימים. כל יום שעובר אני מגלה בך עוד צדדים מדהימים.", img: "URL_של_תמונה_5" },
+        "2026-02-09": { message: "שבוע אחד בדיוק! 7 ימים של ציפייה דרוכה.", img: "URL_של_תמונה_6" },
+        "2026-02-10": { message: "6 ימים. מתחיל להרגיש את הפרפרים בבטן.", img: "URL_של_תמונה_7" },
+        "2026-02-11": { message: "5 ימים. את הופכת אותי לאדם טוב יותר בכל יום.", img: "URL_של_תמונה_8" },
+        "2026-02-12": { message: "4 ימים. רק עוד קצת ונתחיל את החיים האמיתיים שלנו.", img: "URL_של_תמונה_9" },
+        "2026-02-13": { message: "3 ימים. הכל כבר מוכן. אני פשוט מחכה לראות אותך.", img: "URL_של_תמונה_10" },
+        "2026-02-14": { message: "מחר! אני לא מאמין שהגענו לרגע הזה. לילה אחרון...", img: "URL_של_תמונה_11" },
+        "2026-02-15": { message: "היום זה היום שלנו. אני אוהב אותך, ניפגש בחופה.", img: "URL_של_תמונה_12" }
     };
 
     function updateCountdown() {
         const now = new Date().getTime();
         const diff = weddingDate - now;
-
-        if (diff < 0) {
-            document.getElementById("countdown").innerHTML = "מזל טוב! אנחנו נשואים!";
-            return;
+        if (diff > 0) {
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        
-        document.getElementById("countdown").innerHTML = days + " ימים, " + hours + " שעות ו-" + mins + " דקות";
     }
 
-    function updateContent() {
+    function updateDaily() {
         const today = new Date().toISOString().split('T')[0];
         const content = dailyContent[today];
         if (content) {
             document.getElementById("daily-message").innerText = content.message;
-            const img = document.getElementById("daily-image");
-            img.src = content.image;
-            img.style.display = "block";
+            if (content.img && content.img !== "URL_של_תמונה_1") {
+                document.getElementById("daily-image").src = content.img;
+                document.getElementById("img-box").style.display = "block";
+            }
+        } else {
+            document.getElementById("daily-message").innerText = "הספירה המיוחדת תתחיל 12 יום לפני החתונה. בינתיים, אני כבר מתגעגע...";
         }
     }
 
-    setInterval(updateCountdown, 60000);
+    setInterval(updateCountdown, 1000);
     updateCountdown();
-    updateContent();
+    updateDaily();
 </script>
 
 </body>
